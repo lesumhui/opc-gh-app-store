@@ -31,6 +31,23 @@ opc-gh-app-store/
 └─ .github/workflows/validate.yml PR / push 时校验清单、配方、许可证与索引一致性
 ```
 
+## 已收录应用（7 个，全部带应用界面）
+
+| 应用 id | 分类 | 上游开源项目（GitHub） | 许可证 | 版本 | 工具 | 界面 |
+|---|---|---|---|---|---|---|
+| `gh-slugify` | 文本处理 | [simov/slugify](https://github.com/simov/slugify)（npm `slugify@1.6.9`） | MIT | 1.1.0 | `gh_slugify` | `/ghapps/gh-slugify/` 文本转 URL Slug |
+| `gh-qrcode` | 工具 | [soldair/node-qrcode](https://github.com/soldair/node-qrcode)（npm `qrcode@1.5.4`） | MIT | 1.0.0 | `gh_qrcode` | `/ghapps/gh-qrcode/` 二维码生成器 |
+| `gh-markdown` | 办公 | [markedjs/marked](https://github.com/markedjs/marked)（npm `marked@18.4.5`） | MIT | 1.0.0 | `gh_markdown` | `/ghapps/gh-markdown/` Markdown 编辑器 |
+| `gh-subtitle` | 剪辑 | [gsantiago/subtitle.js](https://github.com/gsantiago/subtitle.js)（npm `subtitle@4.2.2`） | MIT | 1.0.0 | `gh_subtitle_convert` | `/ghapps/gh-subtitle/` 字幕转换与时间轴 |
+| `gh-audio-meta` | 音频 | [Borewit/music-metadata](https://github.com/Borewit/music-metadata)（npm `music-metadata@11.16.1`） | MIT | 1.0.0 | `gh_audio_meta` | `/ghapps/gh-audio-meta/` 音频信息 / 封面 |
+| `gh-webdav` | 网盘 | [perry-mitchell/webdav-client](https://github.com/perry-mitchell/webdav-client)（npm `webdav@5.12.1`） | MIT | 1.0.0 | `gh_webdav_list` | `/ghapps/gh-webdav/` WebDAV 网盘浏览器 |
+| `gh-palette` | 设计 | [gka/chroma.js](https://github.com/gka/chroma.js)（npm `chroma-js@3.3.2`） | BSD-3-Clause（上游另含 Apache-2.0 色板） | 1.0.0 | `gh_palette` | `/ghapps/gh-palette/` 配色生成器 |
+
+- 所有应用均为 `js-lib` 适配器（esbuild 打成单文件 ESM、0 外部 import、Host-only），`dependencies` 记录真实 npm 来源版本，`source.ref` 为上游 tag / commit。
+- 带界面的应用在 `app.json` 里声明 `webRoute: "/ghapps/<id>"`，并在 `recipe.json` 的入口源码中注册 `prefix` 路由 `/ghapps/<id>`：`GET /ghapps/<id>/` 返回单页 HTML，`/ghapps/<id>/api` 提供界面用接口（GET 免 token； POST 由界面把宿主传入的 `?token=` 带回来）。
+- 在 Studio「更多 → GitHub 应用」：**安装** 页一键安装（自动校验 sha256 + Ed25519 签名）→ **管理** 页左侧每个应用一个二级菜单、右侧 iframe 直接完整显示应用界面 → **更新** 页对比版本一键升级 → **删除** 页卸载。
+- 在 opc 网站：`https://opc.gz009.com/library/gh-apps` 列表（分类筛选 / 「带界面」徽标）→ `https://opc.gz009.com/library/gh-apps/<id>` 应用页面（管理/安装/更新/删除说明、工具表、版本与产物、sha256、DSH 安装命令）。
+
 ## 容量规则（重要）
 
 本仓**只放清单 / 配方 / README / qa.json / index.json**：
@@ -49,6 +66,7 @@ opc-gh-app-store/
    - `source`: `{ repo: "https://github.com/<owner>/<repo>", ref: "<tag/commit>", npm?: "<pkg>@<version>", license, author }`
    - `tags`、`tools`（`name` 匹配 `/^[A-Za-z][A-Za-z0-9_-]{0,63}$/`，建议 `gh_` 前缀，不得为 `run_code`；`risk: read-only | side-effect`；`approval: none | required`）
    - `status: "published"`、`pluginVersion`（semver）
+   - 带界面的应用加 `webRoute: "/ghapps/<id>"`（同时进入 `index.json` 与 opc 目录，用于「带界面」徽标与应用页面）
 4. 写 `recipe.json`（字段见 `schema/recipe.schema.json`）：
    - `adapter: "js-lib"`、`pluginVersion`（与 app.json 一致）
    - `esbuild: { format: "esm", target: "node20", minify: false }`

@@ -4,10 +4,10 @@
   "pluginVersion": "1.0.0",
   "sourceRef": "v11.16.1",
   "sourceCommit": "a10d7b258339286e6722b5dcd86c906507c57f53",
-  "sha256": "fe94b9ed89db3c6c87cf048a1a75bb4f4a18465a06edf6340b98c70e657533f2",
-  "size": 117583,
-  "signature": "c5uwuxyfVW8vqslBwnbdPdwGoYJFKVNL5GBANUfOuW4dimVGNSk24J2/fjyRcsXpYAvkjjNzHjhMh8ZS2SeJBg==",
-  "builtAt": "2026-12-30T08:40:05.303Z",
+  "sha256": "1995692af26bc71f44b79b8569301dd6a5a8368b18a9aff09277af2b462738d2",
+  "size": 117591,
+  "signature": "tocYQuIkvvbzfAnkS1nSVcGQalRMxrw9jeii0BKe9Gx2MUVvR3rquOIHee6hNpKhZF7zGI3TEJ0+3T4D7rOaBQ==",
+  "builtAt": "2026-12-30T08:41:33.981Z",
   "esbuild": "0.25.10",
   "tools": [
     {
@@ -53,9 +53,9 @@
   },
   "artifact": {
     "file": "gh-audio-meta-1.0.0.tgz",
-    "size": 117583,
-    "sha256": "fe94b9ed89db3c6c87cf048a1a75bb4f4a18465a06edf6340b98c70e657533f2",
-    "signature": "c5uwuxyfVW8vqslBwnbdPdwGoYJFKVNL5GBANUfOuW4dimVGNSk24J2/fjyRcsXpYAvkjjNzHjhMh8ZS2SeJBg==",
+    "size": 117591,
+    "sha256": "1995692af26bc71f44b79b8569301dd6a5a8368b18a9aff09277af2b462738d2",
+    "signature": "tocYQuIkvvbzfAnkS1nSVcGQalRMxrw9jeii0BKe9Gx2MUVvR3rquOIHee6hNpKhZF7zGI3TEJ0+3T4D7rOaBQ==",
     "urls": [
       "ghstore/gh-audio-meta/1.0.0/gh-audio-meta-1.0.0.tgz"
     ],
