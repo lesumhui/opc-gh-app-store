@@ -1,0 +1,52 @@
+{
+  "id": "gh-webdav",
+  "version": "1.0.0",
+  "pluginVersion": "1.0.0",
+  "sourceRef": "v5.12.1",
+  "sourceCommit": "5c157fd79f0667ef2ec103abb6796edfdf4c3ee1",
+  "sha256": "d7adcc2979e199d62d5960940b161ccbcc1dca32d17bda9fbef21d73455995e2",
+  "size": 71288,
+  "signature": "yf87g/N98cgF2My6ydbEyFpUbb2vOrd2otBmx/tHHUymltTjg6Y0Y4Ubzrhsd7M7Md6bQaewhci6ubrPz0BhCg==",
+  "builtAt": "2026-12-30T08:35:11.169Z",
+  "esbuild": "0.25.10",
+  "tools": [
+    {
+      "name": "gh_webdav_list",
+      "risk": "read-only"
+    }
+  ],
+  "scan": {
+    "verdict": "pass",
+    "findings": [
+      {
+        "level": "warn",
+        "rule": "process-env",
+        "detail": "读取了 process.env（可能依赖运行环境变量）"
+      },
+      {
+        "level": "warn",
+        "rule": "prototype-mutation",
+        "detail": "出现 __proto__ / Object.setPrototypeOf（原型链修改）"
+      }
+    ]
+  },
+  "smoke": {
+    "ok": true,
+    "tool": "gh_webdav_list",
+    "expectText": "未配置 WebDAV 连接：请设置环境变量 GH_WEBDAV_URL / GH_WEBDAV_USER / GH_WEBDAV_PASS（或在「GitHub 应用 > 管理」打开 gh-webdav 界面直接连接）",
+    "gotText": "未配置 WebDAV 连接：请设置环境变量 GH_WEBDAV_URL / GH_WEBDAV_USER / GH_WEBDAV_PASS（或在「GitHub 应用 > 管理」打开 gh-webdav 界面直接连接）"
+  },
+  "artifact": {
+    "file": "gh-webdav-1.0.0.tgz",
+    "size": 71288,
+    "sha256": "d7adcc2979e199d62d5960940b161ccbcc1dca32d17bda9fbef21d73455995e2",
+    "signature": "yf87g/N98cgF2My6ydbEyFpUbb2vOrd2otBmx/tHHUymltTjg6Y0Y4Ubzrhsd7M7Md6bQaewhci6ubrPz0BhCg==",
+    "urls": [
+      "ghstore/gh-webdav/1.0.0/gh-webdav-1.0.0.tgz"
+    ],
+    "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0",
+      "node": ">=20"
+    }
+  }
+}

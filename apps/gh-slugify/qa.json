@@ -1,0 +1,41 @@
+{
+  "id": "gh-slugify",
+  "version": "1.1.0",
+  "pluginVersion": "1.1.0",
+  "sourceRef": "v1.6.9",
+  "sourceCommit": "v1.6.9",
+  "sha256": "64a18a7b5dc8aacf052523fc90e78ae89db2f0dced1bd6f25559b852b6fa502c",
+  "size": 8204,
+  "signature": "MVmb+HGhzsQyqRLACeawAx/p3gldacJciKFp1wZMe7tineU1ohcVZDAe5KewKP3dhVxIDQvzwCtxjrblhtEZCA==",
+  "builtAt": "2026-12-30T08:07:58.454Z",
+  "esbuild": "0.25.10",
+  "tools": [
+    {
+      "name": "gh_slugify",
+      "risk": "read-only"
+    }
+  ],
+  "scan": {
+    "verdict": "pass",
+    "findings": []
+  },
+  "smoke": {
+    "ok": true,
+    "tool": "gh_slugify",
+    "expectText": "hello-world-2026",
+    "gotText": "hello-world-2026"
+  },
+  "artifact": {
+    "file": "gh-slugify-1.1.0.tgz",
+    "size": 8204,
+    "sha256": "64a18a7b5dc8aacf052523fc90e78ae89db2f0dced1bd6f25559b852b6fa502c",
+    "signature": "MVmb+HGhzsQyqRLACeawAx/p3gldacJciKFp1wZMe7tineU1ohcVZDAe5KewKP3dhVxIDQvzwCtxjrblhtEZCA==",
+    "urls": [
+      "ghstore/gh-slugify/1.1.0/gh-slugify-1.1.0.tgz"
+    ],
+    "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0",
+      "node": ">=20"
+    }
+  }
+}

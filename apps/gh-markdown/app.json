@@ -1,0 +1,27 @@
+{
+  "id": "gh-markdown",
+  "name": "marked",
+  "title": "marked · Markdown 编辑器",
+  "summary": "把 Markdown 实时渲染为 HTML（支持 GFM 表格、代码块、换行），带左右分栏预览与导出 HTML 的编辑器界面。",
+  "category": "办公",
+  "adapter": "js-lib",
+  "source": {
+    "repo": "https://github.com/markedjs/marked",
+    "ref": "v18.4.5",
+    "npm": "marked@18.4.5",
+    "license": "MIT",
+    "author": "markedjs"
+  },
+  "tags": ["Markdown", "文档", "编辑器"],
+  "tools": [
+    {
+      "name": "gh_markdown",
+      "description": "把 Markdown 文本渲染为 HTML（支持 GFM 表格、代码块与换行）。",
+      "risk": "read-only",
+      "approval": "none"
+    }
+  ],
+  "status": "published",
+  "pluginVersion": "1.0.0",
+  "webRoute": "/ghapps/gh-markdown"
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://opc.gz009.com/schema/ghstore/app.schema.json",
+  "title": "ghstore app manifest (apps/<id>/app.json)",
+  "description": "GitHub 开源应用商店条目清单。每个 apps/<id>/app.json 必须符合本 schema；id 同时是插件包名（小写 [a-z0-9-_]）。",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "title",
+    "summary",
+    "category",
+    "adapter",
+    "source",
+    "tags",
+    "tools",
+    "status",
+    "pluginVersion"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9-_]*$",
+      "description": "商店条目 id（= 插件包名，小写 [a-z0-9-_]），全仓唯一，必须与所在目录名一致。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "展示短名（通常为上游包名/项目名）。"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "展示标题。"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "一句话简介。"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "description": "商店分类（如 文本处理 / 图像处理 / 文件工具 / 开发辅助 …）。"
+    },
+    "adapter": {
+      "type": "string",
+      "enum": [
+        "js-lib",
+        "mcp",
+        "cli",
+        "skill",
+        "external-app"
+      ],
+      "description": "适配器类型：js-lib（JS/TS 库 → 工具插件）、mcp、cli、skill、external-app。"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "repo",
+        "ref",
+        "license",
+        "author"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "repo": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$",
+          "description": "上游 GitHub 仓库地址（https://github.com/<owner>/<repo>）。"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "上游版本引用：tag / commit / 分支（worker 会尝试解析为 commit sha，失败时原样作为 sourceCommit）。"
+        },
+        "npm": {
+          "type": "string",
+          "minLength": 1,
+          "description": "js-lib 可选：npm 源（<pkg>@<version>），无则 worker 从 repo 拉取。"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "上游许可证 SPDX 标识（必须在 scripts/validate.mjs 的允许清单内）。"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "description": "上游作者 / 组织。"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "检索标签。"
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/tool"
+      },
+      "description": "插件注册给宿主（Studio PI 宿主 / DSH）的工具列表。"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "deprecated",
+        "archived"
+      ],
+      "description": "条目状态；只有 published 会进入索引与目录。"
+    },
+    "pluginVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$",
+      "description": "插件版本（semver），与 recipe.json 的 pluginVersion 一致。"
+    },
+    "webRoute": {
+      "type": "string",
+      "pattern": "^/ghapps/[a-z0-9][a-z0-9-_]*$",
+      "description": "应用界面路由（带界面的应用）：插件注册 prefix 路由 /ghapps/<id>，在 Studio「GitHub 应用 > 管理」里以 iframe 直接显示"
+    }
+  },
+  "definitions": {
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "risk",
+        "approval"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^(?!run_code$)[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "description": "工具名：^[A-Za-z][A-Za-z0-9_-]{0,63}$，建议 gh_ 前缀，不得为宿主保留的 run_code。"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "工具说明。"
+        },
+        "risk": {
+          "type": "string",
+          "enum": [
+            "read-only",
+            "side-effect"
+          ],
+          "description": "Studio 风险标注。"
+        },
+        "approval": {
+          "type": "string",
+          "enum": [
+            "none",
+            "required"
+          ],
+          "description": "Studio 审批标注。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "gh-subtitle",
+  "version": "1.0.0",
+  "pluginVersion": "1.0.0",
+  "sourceRef": "v4.2.2",
+  "sourceCommit": "v4.2.2",
+  "sha256": "8fb1d892b695b9a276795dbf9f70b814f9509919c429e2e64e2f55e0f6666b05",
+  "size": 40223,
+  "signature": "cuSnUyjTZZSddhBdhS8s67t8pqLxDD+zR11vpHCAn/eHkI9wJVrEQqVw1DbPR/+1EHUpia0/tw2V71+qpn5RBA==",
+  "builtAt": "2026-12-30T08:37:30.485Z",
+  "esbuild": "0.25.10",
+  "tools": [
+    {
+      "name": "gh_subtitle_convert",
+      "risk": "read-only"
+    }
+  ],
+  "scan": {
+    "verdict": "pass",
+    "findings": [
+      {
+        "level": "warn",
+        "rule": "process-env",
+        "detail": "读取了 process.env（可能依赖运行环境变量）"
+      },
+      {
+        "level": "warn",
+        "rule": "prototype-mutation",
+        "detail": "出现 __proto__ / Object.setPrototypeOf（原型链修改）"
+      },
+      {
+        "level": "info",
+        "rule": "node-builtin",
+        "detail": "使用 Node 内置模块：node:module"
+      }
+    ]
+  },
+  "smoke": {
+    "ok": true,
+    "tool": "gh_subtitle_convert",
+    "expectText": "WEBVTT\n\n1\n00:00:01.500 --> 00:00:02.500\n你好，subtitle\n\n2\n00:00:03.500 --> 00:00:04.500\n第二句\n",
+    "gotText": "WEBVTT\n\n1\n00:00:01.500 --> 00:00:02.500\n你好，subtitle\n\n2\n00:00:03.500 --> 00:00:04.500\n第二句\n"
+  },
+  "artifact": {
+    "file": "gh-subtitle-1.0.0.tgz",
+    "size": 40223,
+    "sha256": "8fb1d892b695b9a276795dbf9f70b814f9509919c429e2e64e2f55e0f6666b05",
+    "signature": "cuSnUyjTZZSddhBdhS8s67t8pqLxDD+zR11vpHCAn/eHkI9wJVrEQqVw1DbPR/+1EHUpia0/tw2V71+qpn5RBA==",
+    "urls": [
+      "ghstore/gh-subtitle/1.0.0/gh-subtitle-1.0.0.tgz"
+    ],
+    "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0",
+      "node": ">=20"
+    }
+  }
+}

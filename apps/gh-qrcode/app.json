@@ -1,0 +1,27 @@
+{
+  "id": "gh-qrcode",
+  "name": "qrcode",
+  "title": "qrcode · 二维码生成器",
+  "summary": "把文本或链接快速生成二维码（PNG / SVG，支持 256 / 320 / 512 尺寸），附带网页界面与工具。",
+  "category": "工具",
+  "adapter": "js-lib",
+  "source": {
+    "repo": "https://github.com/soldair/node-qrcode",
+    "ref": "v1.5.4",
+    "npm": "qrcode@1.5.4",
+    "license": "MIT",
+    "author": "soldair"
+  },
+  "tags": ["二维码", "QR", "生成"],
+  "tools": [
+    {
+      "name": "gh_qrcode",
+      "description": "把任意文本或链接生成二维码 SVG（支持自定义边长，默认 256）。",
+      "risk": "read-only",
+      "approval": "none"
+    }
+  ],
+  "status": "published",
+  "pluginVersion": "1.0.0",
+  "webRoute": "/ghapps/gh-qrcode"
+}

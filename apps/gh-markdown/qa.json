@@ -1,0 +1,41 @@
+{
+  "id": "gh-markdown",
+  "version": "1.0.0",
+  "pluginVersion": "1.0.0",
+  "sourceRef": "v18.4.5",
+  "sourceCommit": "3ce271c1048aa788e3c7225f9e523c9932e7db89",
+  "sha256": "c8097681c301a9ccfc5ebcfd4605907fc242bfe455b2a69efc107df3436a4460",
+  "size": 32707,
+  "signature": "cLFlpoBZ1VRPGyAgQdcvuP6uW83tsYOmWzpLlqeEaEt9kcdl5Zl0dBLz161lUwkJCqDYppRGfz870Equw+ewDg==",
+  "builtAt": "2026-12-30T08:32:43.651Z",
+  "esbuild": "0.25.10",
+  "tools": [
+    {
+      "name": "gh_markdown",
+      "risk": "read-only"
+    }
+  ],
+  "scan": {
+    "verdict": "pass",
+    "findings": []
+  },
+  "smoke": {
+    "ok": true,
+    "tool": "gh_markdown",
+    "expectText": "<h1>Hi</h1>\n",
+    "gotText": "<h1>Hi</h1>\n"
+  },
+  "artifact": {
+    "file": "gh-markdown-1.0.0.tgz",
+    "size": 32707,
+    "sha256": "c8097681c301a9ccfc5ebcfd4605907fc242bfe455b2a69efc107df3436a4460",
+    "signature": "cLFlpoBZ1VRPGyAgQdcvuP6uW83tsYOmWzpLlqeEaEt9kcdl5Zl0dBLz161lUwkJCqDYppRGfz870Equw+ewDg==",
+    "urls": [
+      "ghstore/gh-markdown/1.0.0/gh-markdown-1.0.0.tgz"
+    ],
+    "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0",
+      "node": ">=20"
+    }
+  }
+}

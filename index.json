@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-30T08:37:05.953Z",
+  "apps": [
+    {
+      "id": "gh-markdown",
+      "kind": "gh-apps",
+      "name": "marked",
+      "title": "marked · Markdown 编辑器",
+      "summary": "把 Markdown 实时渲染为 HTML（支持 GFM 表格、代码块、换行），带左右分栏预览与导出 HTML 的编辑器界面。",
+      "category": "办公",
+      "adapter": "js-lib",
+      "adapterLabel": "JS/TS 库 → 工具插件",
+      "author": "markedjs",
+      "license": "MIT",
+      "repoUrl": "https://github.com/markedjs/marked",
+      "sourceUrl": "https://github.com/markedjs/marked",
+      "version": "1.0.0",
+      "pluginVersion": "1.0.0",
+      "webRoute": "/ghapps/gh-markdown",
+      "tags": [
+        "Markdown",
+        "文档",
+        "编辑器"
+      ],
+      "tools": [
+        {
+          "name": "gh_markdown",
+          "description": "把 Markdown 文本渲染为 HTML（支持 GFM 表格、代码块与换行）。",
+          "risk": "read-only",
+          "approval": "none"
+        }
+      ],
+      "versionInfo": {
+        "version": "1.0.0",
+        "sourceRef": "v18.4.5",
+        "sourceCommit": "3ce271c1048aa788e3c7225f9e523c9932e7db89",
+        "sha256": "c8097681c301a9ccfc5ebcfd4605907fc242bfe455b2a69efc107df3436a4460",
+        "size": 32707,
+        "signature": "cLFlpoBZ1VRPGyAgQdcvuP6uW83tsYOmWzpLlqeEaEt9kcdl5Zl0dBLz161lUwkJCqDYppRGfz870Equw+ewDg==",
+        "builtAt": "2026-12-30T08:32:43.651Z",
+        "urls": [
+          "ghstore/gh-markdown/1.0.0/gh-markdown-1.0.0.tgz"
+        ],
+        "engines": {
+          "dsh": ">=0.3.0-rc.1 <0.4.0",
+          "node": ">=20"
+        },
+        "scan": {
+          "verdict": "pass",
+          "findings": []
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sourceRef": "v18.4.5",
+          "sourceCommit": "3ce271c1048aa788e3c7225f9e523c9932e7db89",
+          "sha256": "c8097681c301a9ccfc5ebcfd4605907fc242bfe455b2a69efc107df3436a4460",
+          "size": 32707,
+          "signature": "cLFlpoBZ1VRPGyAgQdcvuP6uW83tsYOmWzpLlqeEaEt9kcdl5Zl0dBLz161lUwkJCqDYppRGfz870Equw+ewDg==",
+          "builtAt": "2026-12-30T08:32:43.651Z",
+          "urls": [
+            "ghstore/gh-markdown/1.0.0/gh-markdown-1.0.0.tgz"
+          ],
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0",
+            "node": ">=20"
+          },
+          "scan": {
+            "verdict": "pass",
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh-palette",
+      "kind": "gh-apps",
+      "name": "chroma-js",
+      "title": "chroma-js · 配色生成器",
+      "summary": "输入基准色，生成明暗渐变、相邻色、互补色、三角色配色方案，并查看色卡与对比度。",
+      "category": "设计",
+      "adapter": "js-lib",
+      "adapterLabel": "JS/TS 库 → 工具插件",
+      "author": "gka",
+      "license": "BSD-3-Clause",
+      "repoUrl": "https://github.com/gka/chroma.js",
+      "sourceUrl": "https://github.com/gka/chroma.js",
+      "version": "1.0.0",
+      "pluginVersion": "1.0.0",
+      "webRoute": "/ghapps/gh-palette",
+      "tags": [
+        "配色",
+        "颜色",
+        "设计",
+        "调色板"
+      ],
+      "tools": [
+        {
+          "name": "gh_palette",
+          "description": "根据基准颜色生成配色方案（相邻色 / 互补色 / 三角色 / 明暗渐变）。",
+          "risk": "read-only",
+          "approval": "none"
+        }
+      ],
+      "versionInfo": {
+        "version": "1.0.0",
+        "sourceRef": "v3.3.2",
+        "sourceCommit": "3b861b403bb0fd3348914a6b9f4ebdfa6844e85e",
+        "sha256": "f794d0351e7e9d82d62e618c839b4fdd0cfbae2ec2f3182fd528ff22d55c0ec8",
+        "size": 30590,
+        "signature": "Q/bguo74m5WjtE+9PgSQa4A7woXcCYVX4+nnXJ2R/vQFL14QhDAgHN/rTkx9T0oA7IcCBgvCHK4StRPXbESgDw==",
+        "builtAt": "2026-12-30T08:34:44.386Z",
+        "urls": [
+          "ghstore/gh-palette/1.0.0/gh-palette-1.0.0.tgz"
+        ],
+        "engines": {
+          "dsh": ">=0.3.0-rc.1 <0.4.0",
+          "node": ">=20"
+        },
+        "scan": {
+          "verdict": "pass",
+          "findings": []
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sourceRef": "v3.3.2",
+          "sourceCommit": "3b861b403bb0fd3348914a6b9f4ebdfa6844e85e",
+          "sha256": "f794d0351e7e9d82d62e618c839b4fdd0cfbae2ec2f3182fd528ff22d55c0ec8",
+          "size": 30590,
+          "signature": "Q/bguo74m5WjtE+9PgSQa4A7woXcCYVX4+nnXJ2R/vQFL14QhDAgHN/rTkx9T0oA7IcCBgvCHK4StRPXbESgDw==",
+          "builtAt": "2026-12-30T08:34:44.386Z",
+          "urls": [
+            "ghstore/gh-palette/1.0.0/gh-palette-1.0.0.tgz"
+          ],
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0",
+            "node": ">=20"
+          },
+          "scan": {
+            "verdict": "pass",
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh-qrcode",
+      "kind": "gh-apps",
+      "name": "qrcode",
+      "title": "qrcode · 二维码生成器",
+      "summary": "把文本或链接快速生成二维码（PNG / SVG，支持 256 / 320 / 512 尺寸），附带网页界面与工具。",
+      "category": "工具",
+      "adapter": "js-lib",
+      "adapterLabel": "JS/TS 库 → 工具插件",
+      "author": "soldair",
+      "license": "MIT",
+      "repoUrl": "https://github.com/soldair/node-qrcode",
+      "sourceUrl": "https://github.com/soldair/node-qrcode",
+      "version": "1.0.0",
+      "pluginVersion": "1.0.0",
+      "webRoute": "/ghapps/gh-qrcode",
+      "tags": [
+        "二维码",
+        "QR",
+        "生成"
+      ],
+      "tools": [
+        {
+          "name": "gh_qrcode",
+          "description": "把任意文本或链接生成二维码 SVG（支持自定义边长，默认 256）。",
+          "risk": "read-only",
+          "approval": "none"
+        }
+      ],
+      "versionInfo": {
+        "version": "1.0.0",
+        "sourceRef": "v1.5.4",
+        "sourceCommit": "3848ed2c17de5bcdead487417dbf14c5dd017f8d",
+        "sha256": "b370575c4b442ac7daa276f9d28b6196ba301887ec790b47132e242289df448e",
+        "size": 18393,
+        "signature": "DNXxMp/3c0Vum51qTLn8wv9QZe2pnOqsPEj0UM96wpIxOdsExnJsSazrMWAipf3QE/kycotWzgiQjgH9OZVMAw==",
+        "builtAt": "2026-12-30T08:31:57.952Z",
+        "urls": [
+          "ghstore/gh-qrcode/1.0.0/gh-qrcode-1.0.0.tgz"
+        ],
+        "engines": {
+          "dsh": ">=0.3.0-rc.1 <0.4.0",
+          "node": ">=20"
+        },
+        "scan": {
+          "verdict": "pass",
+          "findings": [
+            {
+              "level": "info",
+              "rule": "node-builtin",
+              "detail": "使用 Node 内置模块：node:zlib"
+            }
+          ]
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sourceRef": "v1.5.4",
+          "sourceCommit": "3848ed2c17de5bcdead487417dbf14c5dd017f8d",
+          "sha256": "b370575c4b442ac7daa276f9d28b6196ba301887ec790b47132e242289df448e",
+          "size": 18393,
+          "signature": "DNXxMp/3c0Vum51qTLn8wv9QZe2pnOqsPEj0UM96wpIxOdsExnJsSazrMWAipf3QE/kycotWzgiQjgH9OZVMAw==",
+          "builtAt": "2026-12-30T08:31:57.952Z",
+          "urls": [
+            "ghstore/gh-qrcode/1.0.0/gh-qrcode-1.0.0.tgz"
+          ],
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0",
+            "node": ">=20"
+          },
+          "scan": {
+            "verdict": "pass",
+            "findings": [
+              {
+                "level": "info",
+                "rule": "node-builtin",
+                "detail": "使用 Node 内置模块：node:zlib"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh-slugify",
+      "kind": "gh-apps",
+      "name": "slugify",
+      "title": "slugify · 文本转 URL Slug",
+      "summary": "把任意文本转成 URL 友好的 slug（支持中文、自定义分隔符）。",
+      "category": "文本处理",
+      "adapter": "js-lib",
+      "adapterLabel": "JS/TS 库 → 工具插件",
+      "author": "simov",
+      "license": "MIT",
+      "repoUrl": "https://github.com/simov/slugify",
+      "sourceUrl": "https://github.com/simov/slugify",
+      "version": "1.1.0",
+      "pluginVersion": "1.1.0",
+      "webRoute": "/ghapps/gh-slugify",
+      "tags": [
+        "文本",
+        "slug",
+        "URL"
+      ],
+      "tools": [
+        {
+          "name": "gh_slugify",
+          "description": "把任意文本转换成 URL 友好的 slug（转小写、严格模式、保留中文等 locale 字符）。",
+          "risk": "read-only",
+          "approval": "none"
+        }
+      ],
+      "versionInfo": {
+        "version": "1.1.0",
+        "sourceRef": "v1.6.9",
+        "sourceCommit": "v1.6.9",
+        "sha256": "64a18a7b5dc8aacf052523fc90e78ae89db2f0dced1bd6f25559b852b6fa502c",
+        "size": 8204,
+        "signature": "MVmb+HGhzsQyqRLACeawAx/p3gldacJciKFp1wZMe7tineU1ohcVZDAe5KewKP3dhVxIDQvzwCtxjrblhtEZCA==",
+        "builtAt": "2026-12-30T08:07:58.454Z",
+        "urls": [
+          "ghstore/gh-slugify/1.1.0/gh-slugify-1.1.0.tgz"
+        ],
+        "engines": {
+          "dsh": ">=0.3.0-rc.1 <0.4.0",
+          "node": ">=20"
+        },
+        "scan": {
+          "verdict": "pass",
+          "findings": []
+        }
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "sourceRef": "v1.6.9",
+          "sourceCommit": "v1.6.9",
+          "sha256": "64a18a7b5dc8aacf052523fc90e78ae89db2f0dced1bd6f25559b852b6fa502c",
+          "size": 8204,
+          "signature": "MVmb+HGhzsQyqRLACeawAx/p3gldacJciKFp1wZMe7tineU1ohcVZDAe5KewKP3dhVxIDQvzwCtxjrblhtEZCA==",
+          "builtAt": "2026-12-30T08:07:58.454Z",
+          "urls": [
+            "ghstore/gh-slugify/1.1.0/gh-slugify-1.1.0.tgz"
+          ],
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0",
+            "node": ">=20"
+          },
+          "scan": {
+            "verdict": "pass",
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh-webdav",
+      "kind": "gh-apps",
+      "name": "webdav",
+      "title": "webdav · WebDAV 网盘浏览器",
+      "summary": "浏览坚果云、Nextcloud、AList、群晖等标准 WebDAV 网盘的远端目录（工具 + 网页浏览器）。",
+      "category": "网盘",
+      "adapter": "js-lib",
+      "adapterLabel": "JS/TS 库 → 工具插件",
+      "author": "perry-mitchell",
+      "license": "MIT",
+      "repoUrl": "https://github.com/perry-mitchell/webdav-client",
+      "sourceUrl": "https://github.com/perry-mitchell/webdav-client",
+      "version": "1.0.0",
+      "pluginVersion": "1.0.0",
+      "webRoute": "/ghapps/gh-webdav",
+      "tags": [
+        "网盘",
+        "WebDAV",
+        "坚果云",
+        "Nextcloud"
+      ],
+      "tools": [
+        {
+          "name": "gh_webdav_list",
+          "description": "列出 WebDAV 目录内容（从环境变量 GH_WEBDAV_URL / GH_WEBDAV_USER / GH_WEBDAV_PASS 读取连接信息）。",
+          "risk": "read-only",
+          "approval": "none"
+        }
+      ],
+      "versionInfo": {
+        "version": "1.0.0",
+        "sourceRef": "v5.12.1",
+        "sourceCommit": "5c157fd79f0667ef2ec103abb6796edfdf4c3ee1",
+        "sha256": "d7adcc2979e199d62d5960940b161ccbcc1dca32d17bda9fbef21d73455995e2",
+        "size": 71288,
+        "signature": "yf87g/N98cgF2My6ydbEyFpUbb2vOrd2otBmx/tHHUymltTjg6Y0Y4Ubzrhsd7M7Md6bQaewhci6ubrPz0BhCg==",
+        "builtAt": "2026-12-30T08:35:11.169Z",
+        "urls": [
+          "ghstore/gh-webdav/1.0.0/gh-webdav-1.0.0.tgz"
+        ],
+        "engines": {
+          "dsh": ">=0.3.0-rc.1 <0.4.0",
+          "node": ">=20"
+        },
+        "scan": {
+          "verdict": "pass",
+          "findings": [
+            {
+              "level": "warn",
+              "rule": "process-env",
+              "detail": "读取了 process.env（可能依赖运行环境变量）"
+            },
+            {
+              "level": "warn",
+              "rule": "prototype-mutation",
+              "detail": "出现 __proto__ / Object.setPrototypeOf（原型链修改）"
+            }
+          ]
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sourceRef": "v5.12.1",
+          "sourceCommit": "5c157fd79f0667ef2ec103abb6796edfdf4c3ee1",
+          "sha256": "d7adcc2979e199d62d5960940b161ccbcc1dca32d17bda9fbef21d73455995e2",
+          "size": 71288,
+          "signature": "yf87g/N98cgF2My6ydbEyFpUbb2vOrd2otBmx/tHHUymltTjg6Y0Y4Ubzrhsd7M7Md6bQaewhci6ubrPz0BhCg==",
+          "builtAt": "2026-12-30T08:35:11.169Z",
+          "urls": [
+            "ghstore/gh-webdav/1.0.0/gh-webdav-1.0.0.tgz"
+          ],
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0",
+            "node": ">=20"
+          },
+          "scan": {
+            "verdict": "pass",
+            "findings": [
+              {
+                "level": "warn",
+                "rule": "process-env",
+                "detail": "读取了 process.env（可能依赖运行环境变量）"
+              },
+              {
+                "level": "warn",
+                "rule": "prototype-mutation",
+                "detail": "出现 __proto__ / Object.setPrototypeOf（原型链修改）"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

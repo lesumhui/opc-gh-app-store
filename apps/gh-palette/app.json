@@ -1,0 +1,27 @@
+{
+  "id": "gh-palette",
+  "name": "chroma-js",
+  "title": "chroma-js · 配色生成器",
+  "summary": "输入基准色，生成明暗渐变、相邻色、互补色、三角色配色方案，并查看色卡与对比度。",
+  "category": "设计",
+  "adapter": "js-lib",
+  "source": {
+    "repo": "https://github.com/gka/chroma.js",
+    "ref": "v3.3.2",
+    "npm": "chroma-js@3.3.2",
+    "license": "BSD-3-Clause",
+    "author": "gka"
+  },
+  "tags": ["配色", "颜色", "设计", "调色板"],
+  "tools": [
+    {
+      "name": "gh_palette",
+      "description": "根据基准颜色生成配色方案（相邻色 / 互补色 / 三角色 / 明暗渐变）。",
+      "risk": "read-only",
+      "approval": "none"
+    }
+  ],
+  "status": "published",
+  "pluginVersion": "1.0.0",
+  "webRoute": "/ghapps/gh-palette"
+}

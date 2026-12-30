@@ -1,0 +1,41 @@
+{
+  "id": "gh-palette",
+  "version": "1.0.0",
+  "pluginVersion": "1.0.0",
+  "sourceRef": "v3.3.2",
+  "sourceCommit": "3b861b403bb0fd3348914a6b9f4ebdfa6844e85e",
+  "sha256": "f794d0351e7e9d82d62e618c839b4fdd0cfbae2ec2f3182fd528ff22d55c0ec8",
+  "size": 30590,
+  "signature": "Q/bguo74m5WjtE+9PgSQa4A7woXcCYVX4+nnXJ2R/vQFL14QhDAgHN/rTkx9T0oA7IcCBgvCHK4StRPXbESgDw==",
+  "builtAt": "2026-12-30T08:34:44.386Z",
+  "esbuild": "0.25.10",
+  "tools": [
+    {
+      "name": "gh_palette",
+      "risk": "read-only"
+    }
+  ],
+  "scan": {
+    "verdict": "pass",
+    "findings": []
+  },
+  "smoke": {
+    "ok": true,
+    "tool": "gh_palette",
+    "expectText": "#cbdeff\n#94b6fc\n#608df6\n#2563eb\n#2042be\n#142293\n#00006a",
+    "gotText": "#cbdeff\n#94b6fc\n#608df6\n#2563eb\n#2042be\n#142293\n#00006a"
+  },
+  "artifact": {
+    "file": "gh-palette-1.0.0.tgz",
+    "size": 30590,
+    "sha256": "f794d0351e7e9d82d62e618c839b4fdd0cfbae2ec2f3182fd528ff22d55c0ec8",
+    "signature": "Q/bguo74m5WjtE+9PgSQa4A7woXcCYVX4+nnXJ2R/vQFL14QhDAgHN/rTkx9T0oA7IcCBgvCHK4StRPXbESgDw==",
+    "urls": [
+      "ghstore/gh-palette/1.0.0/gh-palette-1.0.0.tgz"
+    ],
+    "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0",
+      "node": ">=20"
+    }
+  }
+}

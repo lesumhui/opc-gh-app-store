@@ -1,0 +1,27 @@
+{
+  "id": "gh-audio-meta",
+  "name": "music-metadata",
+  "title": "music-metadata · 音频信息",
+  "summary": "读取 MP3 / FLAC / M4A / WAV 等音频的标题、艺术家、专辑、时长、编码、比特率与内嵌封面。",
+  "category": "音频",
+  "adapter": "js-lib",
+  "source": {
+    "repo": "https://github.com/Borewit/music-metadata",
+    "ref": "v11.16.1",
+    "npm": "music-metadata@11.16.1",
+    "license": "MIT",
+    "author": "Borewit"
+  },
+  "tags": ["音频", "元数据", "封面", "时长"],
+  "tools": [
+    {
+      "name": "gh_audio_meta",
+      "description": "读取本地音频文件的元数据（标题、艺术家、专辑、时长、编码、容器、比特率、采样率、是否有封面）。",
+      "risk": "read-only",
+      "approval": "none"
+    }
+  ],
+  "status": "published",
+  "pluginVersion": "1.0.0",
+  "webRoute": "/ghapps/gh-audio-meta"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "gh-slugify",
+  "name": "slugify",
+  "title": "slugify · 文本转 URL Slug",
+  "summary": "把任意文本转成 URL 友好的 slug（支持中文、自定义分隔符）。",
+  "category": "文本处理",
+  "adapter": "js-lib",
+  "source": {
+    "repo": "https://github.com/simov/slugify",
+    "ref": "v1.6.9",
+    "npm": "slugify@1.6.9",
+    "license": "MIT",
+    "author": "simov"
+  },
+  "tags": ["文本", "slug", "URL"],
+  "tools": [
+    {
+      "name": "gh_slugify",
+      "description": "把任意文本转换成 URL 友好的 slug（转小写、严格模式、保留中文等 locale 字符）。",
+      "risk": "read-only",
+      "approval": "none"
+    }
+  ],
+  "status": "published",
+  "pluginVersion": "1.1.0",
+  "webRoute": "/ghapps/gh-slugify"
+}

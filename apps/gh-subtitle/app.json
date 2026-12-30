@@ -1,0 +1,27 @@
+{
+  "id": "gh-subtitle",
+  "name": "subtitle",
+  "title": "subtitle · 字幕转换与时间轴",
+  "summary": "解析 SRT / WebVTT 字幕并转换输出格式，可按秒整体平移时间轴。",
+  "category": "剪辑",
+  "adapter": "js-lib",
+  "source": {
+    "repo": "https://github.com/gsantiago/subtitle.js",
+    "ref": "v4.2.2",
+    "npm": "subtitle@4.2.2",
+    "license": "MIT",
+    "author": "gsantiago"
+  },
+  "tags": ["字幕", "SRT", "VTT", "剪辑"],
+  "tools": [
+    {
+      "name": "gh_subtitle_convert",
+      "description": "解析 SRT / WebVTT 字幕并转换输出格式（srt / vtt），可按秒平移时间轴（负值提前，时间戳下限为 0）。",
+      "risk": "read-only",
+      "approval": "none"
+    }
+  ],
+  "status": "published",
+  "pluginVersion": "1.0.0",
+  "webRoute": "/ghapps/gh-subtitle"
+}

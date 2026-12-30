@@ -1,0 +1,27 @@
+{
+  "id": "gh-webdav",
+  "name": "webdav",
+  "title": "webdav · WebDAV 网盘浏览器",
+  "summary": "浏览坚果云、Nextcloud、AList、群晖等标准 WebDAV 网盘的远端目录（工具 + 网页浏览器）。",
+  "category": "网盘",
+  "adapter": "js-lib",
+  "source": {
+    "repo": "https://github.com/perry-mitchell/webdav-client",
+    "ref": "v5.12.1",
+    "npm": "webdav@5.12.1",
+    "license": "MIT",
+    "author": "perry-mitchell"
+  },
+  "tags": ["网盘", "WebDAV", "坚果云", "Nextcloud"],
+  "tools": [
+    {
+      "name": "gh_webdav_list",
+      "description": "列出 WebDAV 目录内容（从环境变量 GH_WEBDAV_URL / GH_WEBDAV_USER / GH_WEBDAV_PASS 读取连接信息）。",
+      "risk": "read-only",
+      "approval": "none"
+    }
+  ],
+  "status": "published",
+  "pluginVersion": "1.0.0",
+  "webRoute": "/ghapps/gh-webdav"
+}
