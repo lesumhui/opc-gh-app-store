@@ -57,7 +57,7 @@ const ADAPTER_LABELS = {
   mcp: 'MCP 服务 → 工具插件',
   cli: 'CLI 工具 → 工具插件',
   skill: '技能包 → 插件',
-  'external-app': '外部应用 → 插件',
+  'external-app': '外部应用 → 下载/启动',
 }
 
 // ---------------------------------------------------------------------------
@@ -199,6 +199,7 @@ function main() {
     for (const msg of validateSchema(appSchema, app, appSchema, 'app')) errors.push(`apps/${dir}/app.json ${msg}`)
     for (const msg of validateSchema(recipeSchema, recipe, recipeSchema, 'recipe')) errors.push(`apps/${dir}/recipe.json ${msg}`)
 
+    const isExternalApp = Boolean(app && typeof app === 'object' && app.adapter === 'external-app')
     if (app && typeof app === 'object') {
       if (app.id !== dir) errors.push(`apps/${dir}: 目录名必须等于 app.id（${JSON.stringify(app.id)}）`)
       if (typeof app.id === 'string') {
@@ -212,6 +213,28 @@ function main() {
       for (const tool of Array.isArray(app.tools) ? app.tools : []) {
         if (toolNames.has(tool.name)) errors.push(`apps/${dir}: app.json 工具名重复 ${tool.name}`)
         toolNames.add(tool.name)
+      }
+      // external-app（外部桌面 GUI 应用：只做下载/启动条目，不自动转换、不打 tgz、不注册工具/网页路由）
+      if (isExternalApp) {
+        if (toolNames.size > 0) errors.push(`apps/${dir}: adapter=external-app 不声明工具（tools 必须为空数组）`)
+        if (app.webRoute) errors.push(`apps/${dir}: adapter=external-app 不应声明 webRoute（不注册网页路由）`)
+        const ext = app.externalApp
+        if (!ext || typeof ext !== 'object' || Array.isArray(ext)) {
+          errors.push(`apps/${dir}: adapter=external-app 必须在 app.json 声明 externalApp（homepage / repo / platforms）`)
+        } else {
+          for (const key of ['homepage', 'repo', 'releasesPage', 'releaseApi']) {
+            if (ext[key] !== undefined && !/^https?:\/\//i.test(String(ext[key]))) errors.push(`apps/${dir}: externalApp.${key} 必须是 http(s) 地址`)
+          }
+          const plats = Array.isArray(ext.platforms) ? ext.platforms : []
+          if (plats.length === 0) errors.push(`apps/${dir}: externalApp.platforms 至少 1 个平台下载地址`)
+          plats.forEach((p, i) => {
+            if (!p || !/^https?:\/\//i.test(String(p.url || ''))) errors.push(`apps/${dir}: externalApp.platforms[${i}].url 必须是 http(s) 地址`)
+            if (!p || !p.os || !p.label) errors.push(`apps/${dir}: externalApp.platforms[${i}] 缺少 os 或 label`)
+          })
+          if (ext.launch && ext.launch.url !== undefined && !/^https?:\/\//i.test(String(ext.launch.url))) errors.push(`apps/${dir}: externalApp.launch.url 必须是 http(s) 地址`)
+        }
+      } else if (toolNames.size === 0) {
+        errors.push(`apps/${dir}: ${app.adapter} 应用至少声明 1 个工具（tools 不能为空）`)
       }
     }
 
@@ -229,6 +252,10 @@ function main() {
       }
       for (const name of appTools.keys()) if (!recTools.has(name)) errors.push(`apps/${dir}: app.json 工具 ${name} 未在 recipe.json tools 中声明`)
       if (recipe.smoke && !recTools.has(recipe.smoke.tool)) errors.push(`apps/${dir}: recipe.smoke.tool（${recipe.smoke.tool}）不在工具清单内`)
+      if (!isExternalApp) {
+        if (!recipe.smoke || typeof recipe.smoke !== 'object') errors.push(`apps/${dir}: 非 external-app 的 recipe.json 必须提供 smoke 冒烟用例`)
+        if (!Array.isArray(recipe.tools) || recipe.tools.length === 0) errors.push(`apps/${dir}: 非 external-app 的 recipe.json 必须提供 tools`)
+      }
 
       if (recipe.adapter === 'js-lib' && typeof recipe.entrySource === 'string') {
         const src = recipe.entrySource
@@ -246,9 +273,10 @@ function main() {
       }
     }
 
-    // qa.json（worker 产出，存在时校验）
+    // qa.json（worker 产出，存在时校验；external-app 不打包 tgz / 不签名 / 不应有 qa.json）
     const qaFile = join(base, 'qa.json')
     let qa = null
+    if (isExternalApp && existsSync(qaFile)) errors.push(`apps/${dir}: adapter=external-app 不应提交 qa.json（外部应用不转换、不打包 tgz、不签名）`)
     if (existsSync(qaFile)) {
       try { qa = readJson(qaFile) } catch (err) { errors.push(`apps/${dir}/qa.json: 不是合法 JSON（${err.message}）`) }
       if (qa && typeof qa === 'object') {
@@ -289,7 +317,17 @@ function main() {
           idxIds.add(entry.id)
           const found = byId.get(entry.id)
           if (!found) { errors.push(`index.json: 条目 ${entry.id} 在 apps/ 中不存在`); continue }
+          if (found.app?.adapter === 'external-app') {
+            if (JSON.stringify(entry.externalApp ?? null) !== JSON.stringify(found.app.externalApp ?? null)) errors.push(`index.json: ${entry.id}.externalApp 与 app.json 不一致（请重新 publish --reindex）`)
+            if (entry.adapter !== 'external-app' || entry.adapterLabel !== ADAPTER_LABELS['external-app']) errors.push(`index.json: ${entry.id} 的 adapter/adapterLabel 应为 external-app / ${ADAPTER_LABELS['external-app']}`)
+            if (entry.version !== found.app.pluginVersion || entry.pluginVersion !== found.app.pluginVersion) errors.push(`index.json: ${entry.id} 的 version/pluginVersion 与 app.json 不一致`)
+            if (Array.isArray(entry.tools) && entry.tools.length > 0) errors.push(`index.json: ${entry.id} 是 external-app，不应带 tools`)
+            if (entry.versionInfo !== undefined) errors.push(`index.json: ${entry.id} 是 external-app，不应带 versionInfo`)
+            continue
+          }
           if (!found.qa) { errors.push(`index.json: 条目 ${entry.id} 缺少对应的 apps/${found.dir}/qa.json`); continue }
+          if (!entry.versionInfo || typeof entry.versionInfo !== 'object') { errors.push(`index.json: ${entry.id} 缺少 versionInfo`); continue }
+          if (!Array.isArray(entry.versions)) { errors.push(`index.json: ${entry.id} 缺少 versions`); continue }
           const qa = found.qa
           const v = entry.versionInfo || {}
           for (const key of ['version', 'sha256', 'size', 'signature', 'sourceRef', 'sourceCommit']) {
@@ -302,8 +340,9 @@ function main() {
           if (!Array.isArray(entry.versions) || !entry.versions.some((x) => x.version === qa.version && x.sha256 === qa.sha256)) errors.push(`index.json: ${entry.id}.versions 缺少当前版本`)
         }
         for (const { app, dir, qa } of apps) {
-          if (!app || !qa || app.status !== 'published') continue
-          if (!idxIds.has(app.id)) errors.push(`index.json: 已发布的 ${app.id}（apps/${dir} 有 qa.json）未出现在索引中；请运行 worker 或 scripts/build-index.mjs`)
+          if (!app || app.status !== 'published') continue
+          if (!qa && app.adapter !== 'external-app') continue
+          if (!idxIds.has(app.id)) errors.push(`index.json: 已发布的 ${app.id}（apps/${dir}）未出现在索引中；请运行 worker 或 scripts/build-index.mjs`)
         }
       }
     }

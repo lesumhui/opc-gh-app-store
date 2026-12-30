@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T08:44:09.571Z",
+  "updatedAt": "2026-12-30T09:57:39.223Z",
   "apps": [
     {
       "id": "gh-audio-meta",
@@ -126,6 +126,102 @@
           }
         }
       ]
+    },
+    {
+      "id": "gh-komi-store",
+      "kind": "gh-apps",
+      "name": "komi-store",
+      "title": "Komi Store · GitHub Releases 应用商店",
+      "summary": "免费开源的跨平台应用商店：浏览、安装、自动更新 GitHub / Codeberg / Forgejo 上发布的桌面与 Android 应用（Windows / macOS / Linux / Android）。原名 GitHub Store。",
+      "category": "工具",
+      "adapter": "external-app",
+      "adapterLabel": "外部应用 → 下载/启动",
+      "author": "komi-store",
+      "license": "Apache-2.0",
+      "repoUrl": "https://github.com/komi-store/komi-store",
+      "sourceUrl": "https://github.com/komi-store/komi-store",
+      "version": "1.9.4",
+      "pluginVersion": "1.9.4",
+      "tags": [
+        "应用商店",
+        "GitHub Releases",
+        "外部应用",
+        "跨平台",
+        "开源",
+        "Komi Store"
+      ],
+      "tools": [],
+      "externalApp": {
+        "homepage": "https://www.komistore.app",
+        "repo": "https://github.com/komi-store/komi-store",
+        "releasesPage": "https://github.com/komi-store/komi-store/releases/latest",
+        "releaseApi": "https://api.github.com/repos/komi-store/komi-store/releases/latest",
+        "latestVersion": "1.9.4",
+        "launch": {
+          "type": "url",
+          "url": "https://github.com/komi-store/komi-store/releases/latest",
+          "label": "打开发布页 / 下载"
+        },
+        "platforms": [
+          {
+            "os": "windows",
+            "label": "Windows 安装包（.exe）",
+            "file": "Komi-Store-1.9.4.exe",
+            "size": 196463616,
+            "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4.exe"
+          },
+          {
+            "os": "windows",
+            "label": "Windows 安装包（.msi）",
+            "file": "Komi-Store-1.9.4.msi",
+            "size": 195867024,
+            "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4.msi"
+          },
+          {
+            "os": "windows",
+            "label": "Windows 便携版（.zip）",
+            "file": "Komi-Store-1.9.4-windows-portable.zip",
+            "size": 195780071,
+            "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-windows-portable.zip"
+          },
+          {
+            "os": "macos",
+            "label": "macOS Intel（.dmg）",
+            "file": "Komi-Store-1.9.4-x64.dmg",
+            "size": 210382846,
+            "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-x64.dmg"
+          },
+          {
+            "os": "macos",
+            "label": "macOS Apple Silicon（.dmg）",
+            "file": "Komi-Store-1.9.4-arm64.dmg",
+            "size": 208668959,
+            "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-arm64.dmg"
+          },
+          {
+            "os": "linux",
+            "label": "Linux x86_64（AppImage）",
+            "file": "Komi-Store-x86_64.AppImage",
+            "size": 192317944,
+            "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-x86_64.AppImage"
+          },
+          {
+            "os": "linux",
+            "label": "Linux Debian / Ubuntu（.deb）",
+            "file": "komi-store_1.9.4-1.9.4_amd64.deb",
+            "size": 174122550,
+            "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/komi-store_1.9.4-1.9.4_amd64.deb"
+          },
+          {
+            "os": "android",
+            "label": "Android（.apk）",
+            "file": "Komi-Store-1.9.4.apk",
+            "size": 44754752,
+            "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4.apk"
+          }
+        ],
+        "notes": "桌面 GUI 软件按 ghstore 规范不做自动转换：只登记为外部应用「下载 / 启动」条目（不打包 tgz、不做 Ed25519 签名、不注册工具与网页路由）。原名 GitHub Store，因 GitHub 商标风险改名 Komi Store；macOS 未公证时需到「系统设置 → 隐私与安全性」允许打开。"
+      }
     },
     {
       "id": "gh-markdown",

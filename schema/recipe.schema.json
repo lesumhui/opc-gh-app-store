@@ -4,13 +4,23 @@
   "title": "ghstore build recipe (apps/<id>/recipe.json)",
   "description": "构建 worker（opc-library-site/ghstore-worker/build.mjs）据此把上游项目转换成双底座可用的 DSH bundle 插件。js-lib 配方：dependencies + entrySource + esbuild → 单文件 ESM index.js。",
   "type": "object",
-  "required": ["adapter", "pluginVersion", "tools", "smoke", "config"],
+  "required": [
+    "adapter",
+    "pluginVersion",
+    "config"
+  ],
   "additionalProperties": true,
   "properties": {
     "adapter": {
       "type": "string",
-      "enum": ["js-lib", "mcp", "cli", "skill", "external-app"],
-      "description": "适配器类型，必须与 app.json 的 adapter 一致。"
+      "enum": [
+        "js-lib",
+        "mcp",
+        "cli",
+        "skill",
+        "external-app"
+      ],
+      "description": "适配器类型，必须与 app.json 的 adapter 一致（external-app 只需要 adapter / pluginVersion / config）。"
     },
     "pluginVersion": {
       "type": "string",
@@ -19,17 +29,36 @@
     },
     "esbuild": {
       "type": "object",
-      "required": ["format", "target"],
+      "required": [
+        "format",
+        "target"
+      ],
       "additionalProperties": true,
       "properties": {
-        "format": { "type": "string", "enum": ["esm"], "description": "产物模块格式，契约固定为 esm。" },
-        "target": { "type": "string", "minLength": 1, "description": "esbuild target，如 node20。" },
-        "minify": { "type": "boolean", "description": "是否压缩（默认 false，便于静态体检）。" }
+        "format": {
+          "type": "string",
+          "enum": [
+            "esm"
+          ],
+          "description": "产物模块格式，契约固定为 esm。"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "description": "esbuild target，如 node20。"
+        },
+        "minify": {
+          "type": "boolean",
+          "description": "是否压缩（默认 false，便于静态体检）。"
+        }
       }
     },
     "dependencies": {
       "type": "object",
-      "additionalProperties": { "type": "string", "minLength": 1 },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
       "description": "npm 依赖表（包名 → 版本/范围），worker 在临时目录 npm install --ignore-scripts 后打包进单文件。"
     },
     "entrySource": {
@@ -42,7 +71,11 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["name", "risk", "approval"],
+        "required": [
+          "name",
+          "risk",
+          "approval"
+        ],
         "additionalProperties": true,
         "properties": {
           "name": {
@@ -50,16 +83,35 @@
             "pattern": "^(?!run_code$)[A-Za-z][A-Za-z0-9_-]{0,63}$",
             "description": "工具名。"
           },
-          "description": { "type": "string", "description": "可选：工具说明（与 entrySource 中注册的保持一致）。" },
-          "risk": { "type": "string", "enum": ["read-only", "side-effect"] },
-          "approval": { "type": "string", "enum": ["none", "required"] }
+          "description": {
+            "type": "string",
+            "description": "可选：工具说明（与 entrySource 中注册的保持一致）。"
+          },
+          "risk": {
+            "type": "string",
+            "enum": [
+              "read-only",
+              "side-effect"
+            ]
+          },
+          "approval": {
+            "type": "string",
+            "enum": [
+              "none",
+              "required"
+            ]
+          }
         }
       },
       "description": "插件声明的工具清单（name / risk / approval），冒烟前用于核对。"
     },
     "smoke": {
       "type": "object",
-      "required": ["tool", "args", "expectText"],
+      "required": [
+        "tool",
+        "args",
+        "expectText"
+      ],
       "additionalProperties": true,
       "properties": {
         "tool": {
@@ -67,21 +119,39 @@
           "pattern": "^(?!run_code$)[A-Za-z][A-Za-z0-9_-]{0,63}$",
           "description": "冒烟调用的工具名。"
         },
-        "args": { "type": "object", "description": "传给工具的 JSON 参数。" },
-        "expectText": { "type": "string", "description": "invokeTool 返回的文本（output.render 拼接结果）必须与此完全相等。" }
+        "args": {
+          "type": "object",
+          "description": "传给工具的 JSON 参数。"
+        },
+        "expectText": {
+          "type": "string",
+          "description": "invokeTool 返回的文本（output.render 拼接结果）必须与此完全相等。"
+        }
       }
     },
     "config": {
       "type": "array",
-      "items": { "type": "object" },
+      "items": {
+        "type": "object"
+      },
       "description": "预留的插件配置项声明（当前样例为空数组）。"
     }
   },
   "if": {
-    "properties": { "adapter": { "const": "js-lib" } },
-    "required": ["adapter"]
+    "properties": {
+      "adapter": {
+        "const": "js-lib"
+      }
+    },
+    "required": [
+      "adapter"
+    ]
   },
   "then": {
-    "required": ["esbuild", "dependencies", "entrySource"]
+    "required": [
+      "esbuild",
+      "dependencies",
+      "entrySource"
+    ]
   }
 }

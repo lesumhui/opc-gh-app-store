@@ -202,9 +202,7 @@
         "version",
         "pluginVersion",
         "tags",
-        "tools",
-        "versionInfo",
-        "versions"
+        "tools"
       ],
       "properties": {
         "id": {
@@ -277,10 +275,11 @@
         },
         "tools": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "$ref": "#/definitions/tool"
-          }
+          },
+          "description": "工具列表：插件型应用与 app.json 一致（至少 1 个）；external-app 固定为空数组 []"
         },
         "versionInfo": {
           "$ref": "#/definitions/versionInfo"
@@ -296,8 +295,73 @@
           "type": "string",
           "pattern": "^/ghapps/[a-z0-9][a-z0-9-_]*$",
           "description": "应用界面路由（带界面的应用）：/ghapps/<id>；在 Studio「GitHub 应用 > 管理」里以 iframe 直接显示"
+        },
+        "externalApp": {
+          "type": "object",
+          "description": "external-app 条目：外部桌面 GUI 应用下载 / 启动信息（与 app.json 的 externalApp 完全一致）",
+          "required": [
+            "homepage",
+            "repo",
+            "platforms"
+          ],
+          "properties": {
+            "homepage": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "releasesPage": {
+              "type": "string"
+            },
+            "releaseApi": {
+              "type": "string"
+            },
+            "latestVersion": {
+              "type": "string"
+            },
+            "launch": {
+              "type": "object"
+            },
+            "platforms": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "os",
+                  "label",
+                  "url"
+                ],
+                "properties": {
+                  "os": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
         }
-      }
+      },
+      "description": "应用条目：js-lib 等插件型应用必须带 versionInfo / versions（与 qa.json 一致）；external-app 只带 externalApp，不带 versionInfo / versions。"
     }
   }
 }

@@ -55,7 +55,7 @@
         "skill",
         "external-app"
       ],
-      "description": "适配器类型：js-lib（JS/TS 库 → 工具插件）、mcp、cli、skill、external-app。"
+      "description": "适配器类型：js-lib（JS/TS 库 → 工具插件）、mcp、cli、skill、external-app（外部桌面 GUI 应用：只做下载/启动条目，不自动转换、不打 tgz）。"
     },
     "source": {
       "type": "object",
@@ -105,11 +105,11 @@
     },
     "tools": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "items": {
         "$ref": "#/definitions/tool"
       },
-      "description": "插件注册给宿主（Studio PI 宿主 / DSH）的工具列表。"
+      "description": "插件注册给宿主的工具列表（非 external-app 至少 1 个；external-app 固定为空数组 []）。"
     },
     "status": {
       "type": "string",
@@ -130,6 +130,105 @@
       "type": "string",
       "pattern": "^/ghapps/[a-z0-9][a-z0-9-_]*$",
       "description": "应用界面路由（带界面的应用）：插件注册 prefix 路由 /ghapps/<id>，在 Studio「GitHub 应用 > 管理」里以 iframe 直接显示"
+    },
+    "externalApp": {
+      "type": "object",
+      "description": "external-app 适配器专用：外部桌面 GUI 应用的下载 / 启动条目（不自动转换、不打包 tgz、不签名）。",
+      "required": [
+        "homepage",
+        "repo",
+        "platforms"
+      ],
+      "properties": {
+        "homepage": {
+          "type": "string",
+          "minLength": 1,
+          "description": "项目主页（http/https）"
+        },
+        "repo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "源码仓库（http/https）"
+        },
+        "releasesPage": {
+          "type": "string",
+          "description": "Release 列表页（默认 <repo>/releases/latest）"
+        },
+        "releaseApi": {
+          "type": "string",
+          "description": "查询最新版本的 GitHub API（可选）"
+        },
+        "latestVersion": {
+          "type": "string",
+          "description": "登记时上游最新版本（仅参考）"
+        },
+        "launch": {
+          "type": "object",
+          "description": "启动 / 下载入口",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "url",
+                "download-page"
+              ]
+            },
+            "url": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "os",
+              "label",
+              "url"
+            ],
+            "properties": {
+              "os": {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "macos",
+                  "linux",
+                  "android",
+                  "ios",
+                  "any"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "file": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "description": "说明（不做自动转换的原因、下载/启动注意事项）"
+        }
+      }
     }
   },
   "definitions": {
