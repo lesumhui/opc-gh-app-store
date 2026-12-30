@@ -1,0 +1,67 @@
+{
+  "id": "gh-audio-meta",
+  "version": "1.0.0",
+  "pluginVersion": "1.0.0",
+  "sourceRef": "v11.16.1",
+  "sourceCommit": "a10d7b258339286e6722b5dcd86c906507c57f53",
+  "sha256": "fe94b9ed89db3c6c87cf048a1a75bb4f4a18465a06edf6340b98c70e657533f2",
+  "size": 117583,
+  "signature": "c5uwuxyfVW8vqslBwnbdPdwGoYJFKVNL5GBANUfOuW4dimVGNSk24J2/fjyRcsXpYAvkjjNzHjhMh8ZS2SeJBg==",
+  "builtAt": "2026-12-30T08:40:05.303Z",
+  "esbuild": "0.25.10",
+  "tools": [
+    {
+      "name": "gh_audio_meta",
+      "risk": "read-only"
+    }
+  ],
+  "scan": {
+    "verdict": "pass",
+    "findings": [
+      {
+        "level": "warn",
+        "rule": "fs-access",
+        "detail": "引用了文件系统模块（未见写入类 API）"
+      },
+      {
+        "level": "warn",
+        "rule": "process-env",
+        "detail": "读取了 process.env（可能依赖运行环境变量）"
+      },
+      {
+        "level": "info",
+        "rule": "node-builtin",
+        "detail": "使用 Node 内置模块：node:fs"
+      },
+      {
+        "level": "info",
+        "rule": "node-builtin",
+        "detail": "使用 Node 内置模块：node:fs/promises"
+      },
+      {
+        "level": "info",
+        "rule": "node-builtin",
+        "detail": "使用 Node 内置模块：node:module"
+      }
+    ]
+  },
+  "smoke": {
+    "ok": true,
+    "tool": "gh_audio_meta",
+    "expectText": "标题: （未知）\n艺术家: （未知）\n专辑: （未知）\n时长: 00:00\n编码: PCM\n容器: WAVE\n比特率: 128 kbps\n采样率: 8000 Hz\n封面: 无",
+    "gotText": "标题: （未知）\n艺术家: （未知）\n专辑: （未知）\n时长: 00:00\n编码: PCM\n容器: WAVE\n比特率: 128 kbps\n采样率: 8000 Hz\n封面: 无"
+  },
+  "artifact": {
+    "file": "gh-audio-meta-1.0.0.tgz",
+    "size": 117583,
+    "sha256": "fe94b9ed89db3c6c87cf048a1a75bb4f4a18465a06edf6340b98c70e657533f2",
+    "signature": "c5uwuxyfVW8vqslBwnbdPdwGoYJFKVNL5GBANUfOuW4dimVGNSk24J2/fjyRcsXpYAvkjjNzHjhMh8ZS2SeJBg==",
+    "urls": [
+      "ghstore/gh-audio-meta/1.0.0/gh-audio-meta-1.0.0.tgz"
+    ],
+    "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0",
+      "node": ">=20"
+    }
+  }
+}

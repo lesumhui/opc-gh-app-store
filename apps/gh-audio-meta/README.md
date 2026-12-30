@@ -15,7 +15,9 @@
 | 插件版本 | `1.0.0` |
 | 分类 / 标签 | 音频 / 音频、元数据、封面、时长 |
 
-> 版本说明：最新 `music-metadata@13.11.0`（以及 12.3.0 / 12.5.0 / 12.8.5）打包后，其 ASF 解析器里有一个名为 `require(length, message)` 的类方法，会被 worker 静态体检的 `require-call` 规则（high）拦截导致 `scan verdict=blocked`；`12.0.0` 虽可通过体检但 `engines.node >= 22`，与插件契约 `node >= 20` 不一致。因此选用 **`11.16.1`**（纯 ESM、`engines.node >= 18`、MIT）：esbuild 打包 0 外部 import、scan `pass`、冒烟通过。`13.11.0` 的 `parseBuffer` / `parseFile` API 与 11.x 一致。
+> 版本说明：最初验证的 `music-metadata@13.11.0`（以及 `13.0.0` / `13.8.0` / `12.3.0` / `12.5.0` / `12.8.5`）打包后，其 ASF 解析器里有一个名为 `require(length, message)` 的类方法，会被 worker 静态体检的 `require-call` 规则（high）拦截导致 `scan verdict=blocked`；`12.0.0` / `12.1.1` 虽可通过体检，但 `engines.node >= 22` 与插件契约 `node >= 20` 不一致。因此选用 **`11.16.1`**（MIT、`engines.node >= 18`）：esbuild 打包 0 外部 import、scan `pass`、冒烟通过；`13.11.0` 的 `parseBuffer` / `parseFile` API 与 11.x 一致。
+>
+> 打包说明：`music-metadata@11.16.1` 本体是纯 ESM，但依赖链里的 `debug@4`（CJS）在加载时会 `require('tty')` 等 Node 内置模块，esbuild 把 CJS 包打进 ESM 后首次加载会抛 `Dynamic require of "tty" is not supported`。入口源码因此在首次工具调用 / POST 上传时动态 `import('music-metadata')`：加载瞬间临时把 `globalThis.require` 设为 `createRequire(import.meta.url)`，加载完成后在 `finally` 中恢复全局状态（额外内置模块为 `node:module`）；之后 `parseFile` / `parseBuffer` 正常异步调用。
 
 ## 提供的工具
 

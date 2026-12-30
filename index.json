@@ -1,7 +1,132 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T08:37:05.953Z",
+  "updatedAt": "2026-12-30T08:40:13.839Z",
   "apps": [
+    {
+      "id": "gh-audio-meta",
+      "kind": "gh-apps",
+      "name": "music-metadata",
+      "title": "music-metadata · 音频信息",
+      "summary": "读取 MP3 / FLAC / M4A / WAV 等音频的标题、艺术家、专辑、时长、编码、比特率与内嵌封面。",
+      "category": "音频",
+      "adapter": "js-lib",
+      "adapterLabel": "JS/TS 库 → 工具插件",
+      "author": "Borewit",
+      "license": "MIT",
+      "repoUrl": "https://github.com/Borewit/music-metadata",
+      "sourceUrl": "https://github.com/Borewit/music-metadata",
+      "version": "1.0.0",
+      "pluginVersion": "1.0.0",
+      "webRoute": "/ghapps/gh-audio-meta",
+      "tags": [
+        "音频",
+        "元数据",
+        "封面",
+        "时长"
+      ],
+      "tools": [
+        {
+          "name": "gh_audio_meta",
+          "description": "读取本地音频文件的元数据（标题、艺术家、专辑、时长、编码、容器、比特率、采样率、是否有封面）。",
+          "risk": "read-only",
+          "approval": "none"
+        }
+      ],
+      "versionInfo": {
+        "version": "1.0.0",
+        "sourceRef": "v11.16.1",
+        "sourceCommit": "a10d7b258339286e6722b5dcd86c906507c57f53",
+        "sha256": "fe94b9ed89db3c6c87cf048a1a75bb4f4a18465a06edf6340b98c70e657533f2",
+        "size": 117583,
+        "signature": "c5uwuxyfVW8vqslBwnbdPdwGoYJFKVNL5GBANUfOuW4dimVGNSk24J2/fjyRcsXpYAvkjjNzHjhMh8ZS2SeJBg==",
+        "builtAt": "2026-12-30T08:40:05.303Z",
+        "urls": [
+          "ghstore/gh-audio-meta/1.0.0/gh-audio-meta-1.0.0.tgz"
+        ],
+        "engines": {
+          "dsh": ">=0.3.0-rc.1 <0.4.0",
+          "node": ">=20"
+        },
+        "scan": {
+          "verdict": "pass",
+          "findings": [
+            {
+              "level": "warn",
+              "rule": "fs-access",
+              "detail": "引用了文件系统模块（未见写入类 API）"
+            },
+            {
+              "level": "warn",
+              "rule": "process-env",
+              "detail": "读取了 process.env（可能依赖运行环境变量）"
+            },
+            {
+              "level": "info",
+              "rule": "node-builtin",
+              "detail": "使用 Node 内置模块：node:fs"
+            },
+            {
+              "level": "info",
+              "rule": "node-builtin",
+              "detail": "使用 Node 内置模块：node:fs/promises"
+            },
+            {
+              "level": "info",
+              "rule": "node-builtin",
+              "detail": "使用 Node 内置模块：node:module"
+            }
+          ]
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sourceRef": "v11.16.1",
+          "sourceCommit": "a10d7b258339286e6722b5dcd86c906507c57f53",
+          "sha256": "fe94b9ed89db3c6c87cf048a1a75bb4f4a18465a06edf6340b98c70e657533f2",
+          "size": 117583,
+          "signature": "c5uwuxyfVW8vqslBwnbdPdwGoYJFKVNL5GBANUfOuW4dimVGNSk24J2/fjyRcsXpYAvkjjNzHjhMh8ZS2SeJBg==",
+          "builtAt": "2026-12-30T08:40:05.303Z",
+          "urls": [
+            "ghstore/gh-audio-meta/1.0.0/gh-audio-meta-1.0.0.tgz"
+          ],
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0",
+            "node": ">=20"
+          },
+          "scan": {
+            "verdict": "pass",
+            "findings": [
+              {
+                "level": "warn",
+                "rule": "fs-access",
+                "detail": "引用了文件系统模块（未见写入类 API）"
+              },
+              {
+                "level": "warn",
+                "rule": "process-env",
+                "detail": "读取了 process.env（可能依赖运行环境变量）"
+              },
+              {
+                "level": "info",
+                "rule": "node-builtin",
+                "detail": "使用 Node 内置模块：node:fs"
+              },
+              {
+                "level": "info",
+                "rule": "node-builtin",
+                "detail": "使用 Node 内置模块：node:fs/promises"
+              },
+              {
+                "level": "info",
+                "rule": "node-builtin",
+                "detail": "使用 Node 内置模块：node:module"
+              }
+            ]
+          }
+        }
+      ]
+    },
     {
       "id": "gh-markdown",
       "kind": "gh-apps",
@@ -299,6 +424,111 @@
           "scan": {
             "verdict": "pass",
             "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh-subtitle",
+      "kind": "gh-apps",
+      "name": "subtitle",
+      "title": "subtitle · 字幕转换与时间轴",
+      "summary": "解析 SRT / WebVTT 字幕并转换输出格式，可按秒整体平移时间轴。",
+      "category": "剪辑",
+      "adapter": "js-lib",
+      "adapterLabel": "JS/TS 库 → 工具插件",
+      "author": "gsantiago",
+      "license": "MIT",
+      "repoUrl": "https://github.com/gsantiago/subtitle.js",
+      "sourceUrl": "https://github.com/gsantiago/subtitle.js",
+      "version": "1.0.0",
+      "pluginVersion": "1.0.0",
+      "webRoute": "/ghapps/gh-subtitle",
+      "tags": [
+        "字幕",
+        "SRT",
+        "VTT",
+        "剪辑"
+      ],
+      "tools": [
+        {
+          "name": "gh_subtitle_convert",
+          "description": "解析 SRT / WebVTT 字幕并转换输出格式（srt / vtt），可按秒平移时间轴（负值提前，时间戳下限为 0）。",
+          "risk": "read-only",
+          "approval": "none"
+        }
+      ],
+      "versionInfo": {
+        "version": "1.0.0",
+        "sourceRef": "v4.2.2",
+        "sourceCommit": "v4.2.2",
+        "sha256": "8fb1d892b695b9a276795dbf9f70b814f9509919c429e2e64e2f55e0f6666b05",
+        "size": 40223,
+        "signature": "cuSnUyjTZZSddhBdhS8s67t8pqLxDD+zR11vpHCAn/eHkI9wJVrEQqVw1DbPR/+1EHUpia0/tw2V71+qpn5RBA==",
+        "builtAt": "2026-12-30T08:37:30.485Z",
+        "urls": [
+          "ghstore/gh-subtitle/1.0.0/gh-subtitle-1.0.0.tgz"
+        ],
+        "engines": {
+          "dsh": ">=0.3.0-rc.1 <0.4.0",
+          "node": ">=20"
+        },
+        "scan": {
+          "verdict": "pass",
+          "findings": [
+            {
+              "level": "warn",
+              "rule": "process-env",
+              "detail": "读取了 process.env（可能依赖运行环境变量）"
+            },
+            {
+              "level": "warn",
+              "rule": "prototype-mutation",
+              "detail": "出现 __proto__ / Object.setPrototypeOf（原型链修改）"
+            },
+            {
+              "level": "info",
+              "rule": "node-builtin",
+              "detail": "使用 Node 内置模块：node:module"
+            }
+          ]
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sourceRef": "v4.2.2",
+          "sourceCommit": "v4.2.2",
+          "sha256": "8fb1d892b695b9a276795dbf9f70b814f9509919c429e2e64e2f55e0f6666b05",
+          "size": 40223,
+          "signature": "cuSnUyjTZZSddhBdhS8s67t8pqLxDD+zR11vpHCAn/eHkI9wJVrEQqVw1DbPR/+1EHUpia0/tw2V71+qpn5RBA==",
+          "builtAt": "2026-12-30T08:37:30.485Z",
+          "urls": [
+            "ghstore/gh-subtitle/1.0.0/gh-subtitle-1.0.0.tgz"
+          ],
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0",
+            "node": ">=20"
+          },
+          "scan": {
+            "verdict": "pass",
+            "findings": [
+              {
+                "level": "warn",
+                "rule": "process-env",
+                "detail": "读取了 process.env（可能依赖运行环境变量）"
+              },
+              {
+                "level": "warn",
+                "rule": "prototype-mutation",
+                "detail": "出现 __proto__ / Object.setPrototypeOf（原型链修改）"
+              },
+              {
+                "level": "info",
+                "rule": "node-builtin",
+                "detail": "使用 Node 内置模块：node:module"
+              }
+            ]
           }
         }
       ]

@@ -50,7 +50,9 @@
 }
 ```
 
-> 格式说明：`subtitle@4.2.2` 仅支持 `SRT` 与 `WebVTT` 两种格式（`Format = 'SRT' | 'WebVTT'`），不支持 LRC / SubStationAlpha，因此 `to` 的 enum 只保留 `['srt', 'vtt']`，界面输出格式也只有 WebVTT / SRT。
+> 格式说明：`subtitle@4.2.2` 仅支持 `SRT` 与 `WebVTT` 两种格式（`Format = 'SRT' | 'WebVTT'`），不支持 LRC / SubStationAlpha，因此 `to` 的 enum 只保留 `['srt', 'vtt']`，界面输出格式也只有 WebVTT / SRT。`cues` 统计实际 `type === 'cue'` 的节点（WebVTT 输入里的 `header` 头节点不计入）。
+
+> 打包说明：`subtitle@4.2.2` 的入口是 CJS 构建（依赖链在加载时 `require('stream')` 等 Node 内置模块；esbuild 的 `module` 字段 ESM 构建也会拖入 `multipipe` / `readable-stream` 的 CJS `require('stream')`）。直接静态 import 打成 ESM 后，首次加载会抛 `Dynamic require of "stream" is not supported`。入口源码因此在首次工具调用 / API 请求时动态 `import('subtitle')`：加载瞬间临时把 `globalThis.require` 设为 `createRequire(import.meta.url)`，加载完成后在 `finally` 中恢复全局状态（唯一额外内置模块为 `node:module`）；之后解析 / 序列化均为纯同步调用。
 
 ## 应用界面
 
